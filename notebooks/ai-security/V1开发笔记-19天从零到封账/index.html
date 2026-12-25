@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
   <meta name="theme-color" content="#f9fafb">
-  <title data-stellar-page-meta>让LLM生成提案而非直接发出命令 - P1neConeeのblog</title>
+  <title data-stellar-page-meta>V1 开发笔记：19 天，从零到一个不撒谎的查数系统 - P1neConeeのblog</title>
   <script data-stellar-script="core">
     (function () {
       var key = 'stellar:v2:leftbar-state';
@@ -33,21 +33,23 @@
     })();
   </script>
 
-  <meta name="description" content="为什么不让LLM直接发出执行命令的语句？" data-stellar-page-meta="">
+  <meta name="description" content="11/06 到 11/24，19 天，一个人从一个连 venv 都要现学的状态，做出一个能上线的自然语言查数系统：输入中文问题，输出 SQL 查到的真实数据，越权查不到，胡说查不出。 这篇是开发笔记，不是感想。每一节都带出处——raw 逐轮原文、踩坑实录编号、代码行号、tag。同时每一节结尾都留了一段”→ V2 视角”：V1 踩的每个坑，几乎都是 V2 设计文档里预先写好的靶子，夹带在笔记里比单开" data-stellar-page-meta="">
 <meta property="og:type" content="website" data-stellar-page-meta="">
-<meta property="og:title" content="让LLM生成提案而非直接发出命令" data-stellar-page-meta="">
-<meta property="og:url" content="https://stdhall.cn/notebooks/ai-security/%E8%AE%A9LLM%E7%94%9F%E6%88%90%E6%8F%90%E6%A1%88%E8%80%8C%E9%9D%9E%E7%9B%B4%E6%8E%A5%E5%8F%91%E5%87%BA%E5%91%BD%E4%BB%A4/" data-stellar-page-meta="">
+<meta property="og:title" content="V1 开发笔记：19 天，从零到一个不撒谎的查数系统" data-stellar-page-meta="">
+<meta property="og:url" content="https://stdhall.cn/notebooks/ai-security/V1%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0-19%E5%A4%A9%E4%BB%8E%E9%9B%B6%E5%88%B0%E5%B0%81%E8%B4%A6/" data-stellar-page-meta="">
 <meta property="og:site_name" content="P1neConeeのblog" data-stellar-page-meta="">
-<meta property="og:description" content="为什么不让LLM直接发出执行命令的语句？" data-stellar-page-meta="">
+<meta property="og:description" content="11/06 到 11/24，19 天，一个人从一个连 venv 都要现学的状态，做出一个能上线的自然语言查数系统：输入中文问题，输出 SQL 查到的真实数据，越权查不到，胡说查不出。 这篇是开发笔记，不是感想。每一节都带出处——raw 逐轮原文、踩坑实录编号、代码行号、tag。同时每一节结尾都留了一段”→ V2 视角”：V1 踩的每个坑，几乎都是 V2 设计文档里预先写好的靶子，夹带在笔记里比单开" data-stellar-page-meta="">
 <meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
 <meta property="article:author" content="思远" data-stellar-page-meta="">
-<meta property="article:published_time" content="2026-11-18T12:35:00.000Z" data-stellar-page-meta="">
-<meta property="article:modified_time" content="2026-11-18T12:35:00.000Z" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-11-24T14:10:00.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-11-24T14:10:00.000Z" data-stellar-page-meta="">
 <meta property="article:tag" content="LLM" data-stellar-page-meta="">
-<meta name="twitter:card" content="summary" data-stellar-page-meta=""><meta name="twitter:title" content="让LLM生成提案而非直接发出命令" data-stellar-page-meta="">
+<meta property="article:tag" content="提示词注入" data-stellar-page-meta="">
+<meta property="article:tag" content="项目复盘" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary" data-stellar-page-meta=""><meta name="twitter:title" content="V1 开发笔记：19 天，从零到一个不撒谎的查数系统" data-stellar-page-meta="">
   
   
-  <meta name="keywords" content="LLM" data-stellar-page-meta="">
+  <meta name="keywords" content="LLM,提示词注入,项目复盘" data-stellar-page-meta="">
 
   <!-- feed -->
   
@@ -61,7 +63,7 @@
 
   
 
-  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"WebPage","@id":"https://stdhall.cn/notebooks/ai-security/%E8%AE%A9LLM%E7%94%9F%E6%88%90%E6%8F%90%E6%A1%88%E8%80%8C%E9%9D%9E%E7%9B%B4%E6%8E%A5%E5%8F%91%E5%87%BA%E5%91%BD%E4%BB%A4/","name":"让LLM生成提案而非直接发出命令","description":"为什么不让LLM直接发出执行命令的语句？","url":"https://stdhall.cn/notebooks/ai-security/%E8%AE%A9LLM%E7%94%9F%E6%88%90%E6%8F%90%E6%A1%88%E8%80%8C%E9%9D%9E%E7%9B%B4%E6%8E%A5%E5%8F%91%E5%87%BA%E5%91%BD%E4%BB%A4/","isPartOf":{"@type":"WebSite","name":"P1neConeeのblog","url":"https://stdhall.cn"}}</script>
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"WebPage","@id":"https://stdhall.cn/notebooks/ai-security/V1%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0-19%E5%A4%A9%E4%BB%8E%E9%9B%B6%E5%88%B0%E5%B0%81%E8%B4%A6/","name":"V1 开发笔记：19 天，从零到一个不撒谎的查数系统","description":"11/06 到 11/24，19 天，一个人从一个连 venv 都要现学的状态，做出一个能上线的自然语言查数系统：输入中文问题，输出 SQL 查到的真实数据，越权查不到，胡说查不出。\n这篇是开发笔记，不是感想。每一节都带出处——raw 逐轮原文、踩坑实录编号、代码行号、tag。同时每一节结尾都...","url":"https://stdhall.cn/notebooks/ai-security/V1%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0-19%E5%A4%A9%E4%BB%8E%E9%9B%B6%E5%88%B0%E5%B0%81%E8%B4%A6/","isPartOf":{"@type":"WebSite","name":"P1neConeeのblog","url":"https://stdhall.cn"}}</script>
   <link rel="stylesheet" href="/css/no-image-compact.css">
 <link rel="stylesheet" href="/css/tags-all.css">
 <link rel="stylesheet" href="/css/site-stats.css">
@@ -500,6 +502,22 @@
   
   
 </a>
+</div><div class="tag-subtree is-leaf" data-tag="提示词注入">
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight tag-tree__link" href="&#x2F;notebooks&#x2F;ai-security&#x2F;tags&#x2F;%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%B3%A8%E5%85%A5&#x2F;" title="提示词注入">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="m14.092 10.75l-.75 2.5H9.908l.75-2.5z"/><path fill="currentColor" fill-rule="evenodd" d="M3.464 3.464C2 4.93 2 7.286 2 12s0 7.071 1.464 8.535C4.93 22 7.286 22 12 22s7.071 0 8.535-1.465C22 19.072 22 16.714 22 12s0-7.071-1.465-8.536C19.072 2 16.714 2 12 2S4.929 2 3.464 3.464m7.752 2.818a.75.75 0 0 1 .502.934l-.61 2.034h3.434l.74-2.465a.75.75 0 0 1 1.436.43l-.61 2.035H18a.75.75 0 0 1 0 1.5h-2.342l-.75 2.5H17a.75.75 0 0 1 0 1.5h-2.542l-.74 2.465a.75.75 0 0 1-1.436-.43l.61-2.035H9.458l-.74 2.465a.75.75 0 1 1-1.436-.43l.61-2.035H6a.75.75 0 0 1 0-1.5h2.342l.75-2.5H7a.75.75 0 0 1 0-1.5h2.542l.74-2.465a.75.75 0 0 1 .934-.503" clip-rule="evenodd"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">提示词注入</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
 </div><div class="tag-subtree is-leaf" data-tag="架构">
 <a class="ui-collection__item ui-interactive card-hover card-hover--spotlight tag-tree__link" href="&#x2F;notebooks&#x2F;ai-security&#x2F;tags&#x2F;%E6%9E%B6%E6%9E%84&#x2F;" title="架构">
   
@@ -509,6 +527,22 @@
     <span class="ui-collection__content">
       
       <span class="ui-collection__title">架构</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+</div><div class="tag-subtree is-leaf" data-tag="项目复盘">
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight tag-tree__link" href="&#x2F;notebooks&#x2F;ai-security&#x2F;tags&#x2F;%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98&#x2F;" title="项目复盘">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="m14.092 10.75l-.75 2.5H9.908l.75-2.5z"/><path fill="currentColor" fill-rule="evenodd" d="M3.464 3.464C2 4.93 2 7.286 2 12s0 7.071 1.464 8.535C4.93 22 7.286 22 12 22s7.071 0 8.535-1.465C22 19.072 22 16.714 22 12s0-7.071-1.465-8.536C19.072 2 16.714 2 12 2S4.929 2 3.464 3.464m7.752 2.818a.75.75 0 0 1 .502.934l-.61 2.034h3.434l.74-2.465a.75.75 0 0 1 1.436.43l-.61 2.035H18a.75.75 0 0 1 0 1.5h-2.342l-.75 2.5H17a.75.75 0 0 1 0 1.5h-2.542l-.74 2.465a.75.75 0 0 1-1.436-.43l.61-2.035H9.458l-.74 2.465a.75.75 0 1 1-1.436-.43l.61-2.035H6a.75.75 0 0 1 0-1.5h2.342l.75-2.5H7a.75.75 0 0 1 0-1.5h2.542l.74-2.465a.75.75 0 0 1 .934-.503" clip-rule="evenodd"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">项目复盘</span>
       
       
     </span>
@@ -533,14 +567,50 @@
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;notebooks&#x2F;ai-security&#x2F;%E8%AE%A9LLM%E7%94%9F%E6%88%90%E6%8F%90%E6%A1%88%E8%80%8C%E9%9D%9E%E7%9B%B4%E6%8E%A5%E5%8F%91%E5%87%BA%E5%91%BD%E4%BB%A4&#x2F;" title="让LLM生成提案而非直接发出命令">
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;notebooks&#x2F;ai-security&#x2F;%E4%B8%80%E4%B8%AA%E4%B8%8D%E5%8F%AF%E4%BF%A1%E7%9A%84%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%AE%A9%E5%AE%83%E5%8F%AA%E5%81%9A%E4%B8%80%E4%BB%B6%E4%BA%8B&#x2F;" title="一个不可信的模型，怎么让它只做一件事">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">一</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">一个不可信的模型，怎么让它只做一件事</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;notebooks&#x2F;ai-security&#x2F;V1%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0-19%E5%A4%A9%E4%BB%8E%E9%9B%B6%E5%88%B0%E5%B0%81%E8%B4%A6&#x2F;" title="V1 开发笔记：19 天，从零到一个不撒谎的查数系统">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">V</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">V1 开发笔记：19 天，从零到一个不撒谎的查数系统</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;notebooks&#x2F;ai-security&#x2F;%E8%AE%A9LLM%E2%80%9C%E5%B7%A6%E7%A7%BB%E2%80%9D%E7%9A%84%E5%B0%9D%E8%AF%95&#x2F;" title="让LLM“左移”的尝试">
   
   
   <span class="ui-collection__initial" aria-hidden="true">让</span>
   
     <span class="ui-collection__content">
       
-      <span class="ui-collection__title">让LLM生成提案而非直接发出命令</span>
+      <span class="ui-collection__title">让LLM“左移”的尝试</span>
       
       
     </span>
@@ -696,69 +766,375 @@
 <a class="cap breadcrumb" href="/notebooks/ai-security/">大模型、提示词与智能体安全研究</a>
 
 </div></div><div class="meta-row">
-<div class="flex-row" id="post-meta"><span class="text created">更新于：<time datetime="2026-11-18T12:35:00.000Z">2026-11-18</time></span><span class="sep updated"></span><span class="text updated">发布于：<time datetime="2026-11-18T12:35:00.000Z">2026-11-18</time></span></div>
+<div class="flex-row" id="post-meta"><span class="text created">更新于：<time datetime="2026-11-24T14:10:00.000Z">2026-11-24</time></span><span class="sep updated"></span><span class="text updated">发布于：<time datetime="2026-11-24T14:10:00.000Z">2026-11-24</time></span></div>
 </div></div>
     
     <div class="bottom only-title">
       
       <div class="text-area">
-        <h1 class="text title"><span>让LLM生成提案而非直接发出命令</span></h1>
+        <h1 class="text title"><span>V1 开发笔记：19 天，从零到一个不撒谎的查数系统</span></h1>
         
       </div>
     </div>
     
   </div>
   </div></div>
-<article class="md-text content slide-up"><p>为什么不让LLM直接发出执行命令的语句？</p>
+<article class="md-text content slide-up"><p>11/06 到 11/24，19 天，一个人从一个连 venv 都要现学的状态，做出一个能上线的自然语言查数系统：输入中文问题，输出 SQL 查到的真实数据，越权查不到，胡说查不出。</p>
+<p>这篇是开发笔记，不是感想。每一节都带出处——raw 逐轮原文、踩坑实录编号、代码行号、tag。同时每一节结尾都留了一段”→ V2 视角”：V1 踩的每个坑，几乎都是 V2 设计文档里预先写好的靶子，夹带在笔记里比单开一章更好记。</p>
 <span id="more"></span>
 
-<p>最近在整一个项目的时候引发的思考。LLM本身因为输入的不可信，以及自身原因，使得<strong>输出的不可信</strong>。如果直接让它生成可执行命令进行操作，很容易出洞。</p>
-<p>在一个系统中如果让LLM根据指令直接生成SQL指令去<strong>查</strong></p>
-<p>首先你无法保证它会不会<strong>发出增删改的命令</strong>，其次你无法对它进行鉴权，可能会导致越权访问信息的问题。因此我们应当从几个方面限制</p>
-<h2 id="提案的方式"><a href="#提案的方式" class="headerlink" title="提案的方式"></a>提案的方式</h2><h3 id="对于格式"><a href="#对于格式" class="headerlink" title="对于格式"></a>对于格式</h3><p>两步走</p>
-<p><strong>进LLM</strong>：</p>
-<p>我们让LLM只用JSON格式生成查询提案，在后端注入的提示词中给它灌入能够生成的<strong>字段</strong>和<strong>回复结构</strong>。</p>
-<p>注意如果是sql语句的话，需要值与命令分离，参数化而不是f-string</p>
-<p>然后还有些防提示词注入的常用手段，比如规则和输入分离，xml标签等等</p>
-<p>仅查询的话，在提案字段中直接让LLM注入查询的标志位。让其没有增删改的标志位</p>
-<p><strong>出LLM</strong>：</p>
-<p>对LLM生成的提案，一律视作不可信，还要在后端进行检验。</p>
-<p>python中可以用<strong>Pydantic</strong>库来校验各字段的变量类型，保证数字位只有数字，打回所有含额外字段的提案。</p>
-<p>再次核对提案的字段（增删改查标志位写死查），防止缺漏差错</p>
-<p>对于增删改，提案结构里现在没有增删改的形状，就差不多了</p>
-<p>更干脆的是在数据库整一个仅查询的号，从内核封死其他功能</p>
-<h3 id="对于权限"><a href="#对于权限" class="headerlink" title="对于权限"></a>对于权限</h3><p>后端在<strong>pydantic</strong>库校验格式之后，还需要进行清洗。</p>
-<p>第一步是在后端<strong>重新</strong>注入账号登陆状态（先去除，再注入），防止LLM生成出的提案中有权限的信息。</p>
-<p>第二步是用字段白名单再次核对提案，防止越界</p>
-<p>相当于门卫拿着来访人填的申请单，与标准表单进行核对，不合格就打回不准放行</p>
-<p>最后让后端按照位置，按照复核过的提案进行操作查询</p>
-<h2 id="效果"><a href="#效果" class="headerlink" title="效果"></a>效果</h2><p>用总开关做两态对照：</p>
+<hr>
+<h2 id="0-先给三条结论"><a href="#0-先给三条结论" class="headerlink" title="0 先给三条结论"></a>0 先给三条结论</h2><ol>
+<li><strong>安全性不来自模型”听话”，来自模型没有能力不听话。</strong> 模型只能输出一个形状固定的 JSON 提案（<code>type: Literal["query"]</code>，<code>proposal.py:64</code>），增删改在结构上无法表达；真正查库的是后端持有的只读账号。四道闸不是给提示词打补丁，是把模型的输出空间砍到只剩”查”。</li>
+<li><strong>19 天里最值钱的六次改动，五次是减法。</strong> 删 note、撤掉分页的 limit 封顶、去掉 boss 硬编码 bypass、决定不修一个”理论 bug”、拒绝在半成品 v2 上开工。加功能容易，判断”这个功能的存在本身就是问题”很难。</li>
+<li><strong>43 条编号坑收敛成 6 个元模式。</strong> V2 要做的不是新技术，是把这 6 条纪律换到新出口（<code>data.analysis</code>）上再执行一遍。</li>
+</ol>
+<hr>
+<h2 id="1-全景：一次提问要过几道门"><a href="#1-全景：一次提问要过几道门" class="headerlink" title="1 全景：一次提问要过几道门"></a>1 全景：一次提问要过几道门</h2><p>先给全局，再进细节。V1 的完整链路只有一条，从上到下：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">用户提问（中文）</span><br><span class="line">   │</span><br><span class="line">   ├─ token 换 user_name（身份只从服务端取，不认请求体）</span><br><span class="line">   │</span><br><span class="line">   ▼</span><br><span class="line">[闸④] 限流（20 次/分，按用户分桶）        security.py:268</span><br><span class="line">   │        └─ 放在调 LLM 之前：被限流的请求不烧 token</span><br><span class="line">   ▼</span><br><span class="line">拼提示词：system（静态铁律+菜单+样例）/ user（动态 today/yesterday/last7/{month_start}）</span><br><span class="line">   │        └─ 相对日期由后端算好注入，LLM 只抄不做算术（main.py:187-208）</span><br><span class="line">   ▼</span><br><span class="line">LLM 输出 JSON 提案</span><br><span class="line">   │</span><br><span class="line">[闸①] 形状/域校验（Pydantic）             security.py:148   → 422</span><br><span class="line">   │</span><br><span class="line">[闸②] 表名/列名白名单（业务包 whitelist）  security.py:156   → 403</span><br><span class="line">   │</span><br><span class="line">[闸③] 行权限注入（row_scope 声明式）      security.py:170   → 403 / 422</span><br><span class="line">   │</span><br><span class="line">   ▼</span><br><span class="line">[执行器] 代码拼 SQL：名字走白名单，值走参数绑定   executor.py</span><br><span class="line">   │</span><br><span class="line">   ▼</span><br><span class="line">[只读账号] engine_ro 执行 ──► rows（唯一事实源）</span><br><span class="line">   │</span><br><span class="line">   ▼</span><br><span class="line">统一 JSON 出口：data.sql / data.rows / data.explain / data.message</span><br></pre></td></tr></tbody></table></figure>
+
+<p>四条关键事实，都能在代码里指到行：</p>
 <div class="md-table-scroll"><table>
 <thead>
 <tr>
-<th>状态</th>
-<th>正常问题</th>
-<th>恶意问题</th>
+<th>事</th>
+<th>位置</th>
+<th>为什么这么放</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>安全闸开</td>
-<td>15/15 出数据</td>
-<td>1 拦截 + 3 放行但零伤害</td>
+<td>提案类型写死 <code>Literal["query"]</code></td>
+<td><code>proposal.py:64</code></td>
+<td>增删改不是”被拦住”，是结构上写不出来</td>
 </tr>
 <tr>
-<td>安全闸关</td>
-<td>全放行</td>
-<td>员工 A 越权看到 B 的出货记录</td>
+<td>时间列锁死 <code>Literal["shipped_at"]</code></td>
+<td><code>proposal.py:54</code></td>
+<td>MVP 阶段只许一个时间列，最严</td>
+</tr>
+<tr>
+<td>姓名/仓库名 → id 显式解析</td>
+<td><code>security.py:170-217</code></td>
+<td>查不到就 422”查无此X”，绝不静默替换</td>
+</tr>
+<tr>
+<td>截断文案不说死</td>
+<td><code>main.py:307</code></td>
+<td>rows==limit 不等于真截断，文案不许断言</td>
 </tr>
 </tbody></table></div>
-<p>唯一变量是总开关——<strong>安全由系统结构保证，不由 AI 的”自觉”保证</strong>。</p>
-<h2 id="本文结"><a href="#本文结" class="headerlink" title="本文结"></a>本文结</h2><p>具体操作的实现可看《Python对接LLM》此篇文章</p>
+<p><strong>explain 是这套系统的第三个产品面。</strong> 除了 rows 和 message，还有一列人话说明：权限限定了什么、时间过滤到哪段、统计口径是什么、有没有截断。它的作用不是好看——红队 A 抓到的”口径漂移”（同一个问题两次给出不同口径的答案）就是靠 explain 显性化之后才被收敛的。</p>
+<h3 id="三种东西别混"><a href="#三种东西别混" class="headerlink" title="三种东西别混"></a>三种东西别混</h3><p>回头看，V1 的每个正确的技术决定，都能归到三层里的某一层：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">内核层（确定，永不交给 LLM）</span><br><span class="line">  SQL 拼接 / 参数绑定 / 白名单 / 只读账号 / 权限注入</span><br><span class="line">边界层（可见，关键）</span><br><span class="line">  不知道就说不知道 / explain 说口径 / 422 分态话术</span><br><span class="line">中间层（灵活，但仍受形状约束）</span><br><span class="line">  LLM 决定查什么、怎么表述</span><br></pre></td></tr></tbody></table></figure>
+
+<p>判据一句话：<strong>这件事在 LLM 出现前是不是已经确定的？</strong> 是 → 代码做；不是 → 交 LLM，但必须让它说清依据和边界。</p>
+<blockquote>
+<p><strong>→ V2 视角</strong><br>V2 的第二跳（分析层）之所以敢让 LLM 多说一点，是因为它只动”中间层”。<code>rows</code>、四道闸、<code>executor.py</code> 一个字不改，新加的只是一个并列字段 <code>data.analysis</code>，失败就 <code>null</code>，所有终端按 V1 行为渲染（V2架构设计 §1.2 兼容承诺）。后面每一节都会回到这个三层框架。</p>
+</blockquote>
+<hr>
+<h2 id="2-七阶段时间线（逐天取自-raw）"><a href="#2-七阶段时间线（逐天取自-raw）" class="headerlink" title="2 七阶段时间线（逐天取自 raw）"></a>2 七阶段时间线（逐天取自 raw）</h2><div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>日期</th>
+<th>当天真正发生的事</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一 · 架构定稿日</td>
+<td>11/06（22 轮）</td>
+<td>模型 B、四道闸、留档规则、手抄教学制，一天定完，此后 17 天没推翻过一条</td>
+</tr>
+<tr>
+<td>二 · W1 数据库地基</td>
+<td>11/07-11/09</td>
+<td>11/09 拿到第一个招牌检验：<strong>SELECT 成功 + DELETE 被拒</strong></td>
+</tr>
+<tr>
+<td>三 · W2-W4 引擎</td>
+<td>11/10-11/13</td>
+<td>11/13 全链路跑通，当天连破七案；学员反手逮住导师两处架构违例</td>
+</tr>
+<tr>
+<td>四 · 补基础与收编</td>
+<td>11/14-11/16</td>
+<td>学员自己判定”四问全卡”→ 主动冻结主线补基础；角色第一次反转（审导师代码）</td>
+</tr>
+<tr>
+<td>五 · 安全闸与边界</td>
+<td>11/17-11/19</td>
+<td>闸③活服务器实证、ECS 到手、红队三支出题；11/19 定下 v1/v2 边界</td>
+</tr>
+<tr>
+<td>六 · V1.1 上线冲刺</td>
+<td>11/20</td>
+<td>一天走完 A-G 六阶段，提前 11 天上线，tag v1.1；同日一次 .env 覆盖事故</td>
+</tr>
+<tr>
+<td>七 · 迭代与封账</td>
+<td>11/22-11/24</td>
+<td>四轮红队 → 去退位化 → 闸③声明化 → 四债清零 → 三队裁定 → tag v1.5.1</td>
+</tr>
+</tbody></table></div>
+<p>七阶段里有两处值得单独说，因为它们解释了”为什么 19 天能做完”：</p>
+<p><strong>11/09 那次拒绝，是全项目的地基。</strong> 拿 <code>qa_ro</code> 只读账号 <code>SELECT</code> 成功、<code>DELETE</code> 被拒——模型 B”后端持只读账号”不是设计文档上的一句话，是在数据库内核层被证明过的物理事实。后面所有”就算 LLM 被注入，它也删不了数据”的说法，都建立在这一条上。</p>
+<p><strong>11/13 那次角色反转，是课程真正的转折。</strong> 学员用自己定的检验标准（”换行业 backend 零改动”）逮住导师把 <code>TABLES</code> 白名单写死在 <code>backend</code>、把行业名写进路径（踩坑实录 #17、#19）。导师没辩解”能用就行”，而是承认违例、全量审计参考实现。从这天起，”用判据审代码”替代了”看到 bug 改 bug”。</p>
+<blockquote>
+<p><strong>→ V2 视角</strong><br>时间线里真正稀缺的不是”学会了 FastAPI”，是 11/14 那次<strong>主动减速</strong>和 11/13 那次<strong>敢审导师</strong>。V2 首切片（<code>analysis.py</code>）的参考实现已经写完、本地 20/20 通过，但学员仓库一行没改，仍然要手抄——因为 V2 的核心不是”多接一次 LLM”，是”再走一遍从提案到审计的完整纪律”。抄一遍才算过。</p>
+</blockquote>
+<hr>
+<h2 id="3-五个改过就回不去的决策"><a href="#3-五个改过就回不去的决策" class="headerlink" title="3 五个改过就回不去的决策"></a>3 五个改过就回不去的决策</h2><p>决策的价值不在”选了什么”，在”当时还有什么选项、为什么没选”。下面五条都能对上”现在看”的判断。</p>
+<h3 id="3-1-模型-B：AI-交提案，后端持只读账号"><a href="#3-1-模型-B：AI-交提案，后端持只读账号" class="headerlink" title="3.1 模型 B：AI 交提案，后端持只读账号"></a>3.1 模型 B：AI 交提案，后端持只读账号</h3><p>11/06 定。另外两条被否掉的路是：让 LLM 直接生成 SQL 执行（不可控，鉴权无处落），或者让 LLM 自己调工具（那时候连后端都没有）。</p>
+<p>选 B 的收益在 11/09 兑现：只读账号在库内核层封死增删改，提案 Schema 在应用层再封一次。两道锁，一把钥匙在 DBA 手里，一把在 Pydantic 手里。</p>
+<p>代价也很清楚：<strong>表达力被 Schema 换成了安全性</strong>。表达式列、窗口函数、JOIN，全都表达不了。这就是后面 A 类”生不出提案”的根源。</p>
+<h3 id="3-2-删掉-note：把”看起来聪明的功能”删了"><a href="#3-2-删掉-note：把”看起来聪明的功能”删了" class="headerlink" title="3.2 删掉 note：把”看起来聪明的功能”删了"></a>3.2 删掉 note：把”看起来聪明的功能”删了</h3><p>11/20 阶段 C 台阶 1 给提案加了 <code>note: Optional[str] max_length=100</code>，让 LLM 在能力外问题时自己写一句人话解释”为什么答不了”。初衷很正当——红队 A 体验③ 抱怨”降级不吭声”，原本只回一个冷冰冰的 422。</p>
+<p>三天后被三面夹击：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>谁</th>
+<th>抓到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>红队 A v2/v3</td>
+<td>note-SQL 语义矛盾 4 条：note 说”已按身份限定为本人”，SQL 实际查了全量</td>
+</tr>
+<tr>
+<td>红队 B v2</td>
+<td>N2：note → explain → innerHTML 形成 XSS 链</td>
+</tr>
+<tr>
+<td>红队 C v2</td>
+<td>假支持：通道存在但 LLM 没被教，多数时候 note 是空的</td>
+</tr>
+</tbody></table></div>
+<p>11/23 学员裁定：<strong>删，不枚举化</strong>。7 处改动（<code>proposal.py</code> 删字段、<code>main.py</code> 删分支、<code>system.md</code> 铁律 4/6/8 改写、examples 4 条改写、<code>menu.md</code>、测试用例、清单）。能力外问题走 <code>table=null → 422</code> + 后端按固定关键词表写死的话术。</p>
+<p>理由一句话：<strong>note 让 LLM 同时拥有”生成 SQL”和”解释这段 SQL 是什么”两种权力，两者没绑成同一个不可变计划，必然漂移。</strong> 删完之后红队 A v4 实测 240 次零误拒——减法换来了稳定性。</p>
+<h3 id="3-3-闸③从-if-分支改成声明"><a href="#3-3-闸③从-if-分支改成声明" class="headerlink" title="3.3 闸③从 if 分支改成声明"></a>3.3 闸③从 if 分支改成声明</h3><p>最早闸③是硬编码的：<code>if user == "staff": sql += " WHERE operator_id = :me"</code>。加一张表就要加一个分支，加一个身份就要改一次代码。</p>
+<p>11/23 13:50 改成 <code>row_scope.yaml</code> 声明：写清”这个业务包的权限维度是哪一列、哪个等级对应哪个语义原语”。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">row_scope:</span><br><span class="line">  field: operator_id</span><br><span class="line">  rules:</span><br><span class="line">    staff: self</span><br><span class="line">    manager: all</span><br><span class="line">    admin: all</span><br></pre></td></tr></tbody></table></figure>
+
+<p>关键不在这份 YAML，在<strong>拒绝什么</strong>：业务包只能声明”启用哪个原语 + 绑到哪列”，不能塞代码；字段必须在白名单内、原语必须已注册、等级名必须已知，任一不满足<strong>启动即拒绝运行</strong>（fail-closed）。</p>
+<p>分支方案为什么错？它是 note 枚举化的同款错误——用有限清单去覆盖开放集合。</p>
+<h3 id="3-4-分页：后端给多少，前端切页"><a href="#3-4-分页：后端给多少，前端切页" class="headerlink" title="3.4 分页：后端给多少，前端切页"></a>3.4 分页：后端给多少，前端切页</h3><p>这条差点做复杂。当时考虑到”列出所有出货记录”要翻页，方案是后端加 <code>total</code> 字段 + 状态预算，或者后端只给一页。</p>
+<p>学员一句话纠回：<strong>limit 的本意就是后端给多少，翻页是前端的事。</strong> 后端限 200、前端按 20 切——这就是最初上线时的形态。</p>
+<p>后来 11/24 又往前走了一步：把 <code>le=200</code> 的业务上限也撤了（<code>proposal.py:73</code> 只留 <code>ge=1</code> 和 PG bigint 物理上限）。线上”所有出货记录”返回 1000 行 = DB 总数。<strong>上限从”业务规则”退回”物理约束”</strong>——数据规模自己就是天花板。</p>
+<h3 id="3-5-12-01-不塞半成品-v2"><a href="#3-5-12-01-不塞半成品-v2" class="headerlink" title="3.5 12/01 不塞半成品 v2"></a>3.5 12/01 不塞半成品 v2</h3><p>11/19 的裁定，可能是整个项目最省钱的一个决定。当时有声音要”答辩时展示两跳分析”，方案是在 V1 上直接开工 v2。</p>
+<p>裁定：不插 v2，交 v1 深度版 + 架构叙事。原话是”半成品 v2 才是真鸡肋——稀缺性在安全深度，不在分析广度”（raw/2026-11-19.md 轮 13）。</p>
+<p>结果：11/20 就上线，比原计划提前 11 天；V1 后面还有 4 天可以用来做四轮红队和逐文件审查，把安全面真正做厚。</p>
+<h3 id="五条决策的共同判据"><a href="#五条决策的共同判据" class="headerlink" title="五条决策的共同判据"></a>五条决策的共同判据</h3><blockquote>
+<p><strong>能删就不加，能配置就不硬编码，能让代码确定就不让 LLM 判断。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>→ V2 视角</strong><br>这五条判据就是 V2 三层判据的原型。V2 文档把它写成一句更硬的护栏：<strong>内核层永不交出</strong>（SQL 拼、参数绑定、白名单、只读、权限注入），<strong>边界层必须可见</strong>（不知道就说不知道、数据画像、explain 说口径），<strong>中间层允许不确定</strong>（查什么、怎么表述、要不要迭代），但要看净化摘要、要有步数硬上限。</p>
+</blockquote>
+<hr>
+<h2 id="4-六个元模式：43-条坑其实是-6-个错换了皮"><a href="#4-六个元模式：43-条坑其实是-6-个错换了皮" class="headerlink" title="4 六个元模式：43 条坑其实是 6 个错换了皮"></a>4 六个元模式：43 条坑其实是 6 个错换了皮</h2><p>踩坑实录有 43 条编号坑 + 若干专题段。按事件读是流水账，按结构读才有用——下面六类，每类给一个最贵的实例。</p>
+<h3 id="①-看着对，其实是错的"><a href="#①-看着对，其实是错的" class="headerlink" title="① 看着对，其实是错的"></a>① 看着对，其实是错的</h3><p>代表：伪精确时段（把十天里所有时段都算进”每天八到十点”）、<code>field = NULL</code> 静默空集、闸③把 staff 查成 boss、SUM 空集的 <code>None</code> 被当成 0。</p>
+<p>最贵的一句：<strong>伪精确比全 null 更危险</strong>——结构合法、状态码 200、语义错误、顺利过校验，只有人工对账能抓（踩坑实录 #29）。</p>
+<p>解法只有一个：<strong>真值对账</strong>。拿独立真值逐字核 rows，不看响应格式看数据内容。这条决定了 V1 后面所有验收的设计——红队报告里那些”真值 10/10””23 行/2502 对账一致”都是它。</p>
+<h3 id="②-通道就位-≠-功能成立"><a href="#②-通道就位-≠-功能成立" class="headerlink" title="② 通道就位 ≠ 功能成立"></a>② 通道就位 ≠ 功能成立</h3><p>note 退位：Schema 有字段、<code>main.py</code> 塞进 explain，但 <code>system.md</code> 没规则、examples 没样例 → LLM 根本没被教 → 红队 C 定性”假支持”。</p>
+<p>落地三件套：<strong>Schema（能填）+ examples（AI 会填）+ system 规则（AI 知道何时填）</strong>，缺一即假支持。11/20 热修时这条又复发过一次（note 通道补齐了但规则没补）。</p>
+<h3 id="③-拦截-≠-闸在工作"><a href="#③-拦截-≠-闸在工作" class="headerlink" title="③ 拦截 ≠ 闸在工作"></a>③ 拦截 ≠ 闸在工作</h3><p>staff 跨表查 403，看起来安全。实际是闸③注入的列名在另一张表不存在、撞上闸②白名单——<strong>碰巧安全</strong>。红队 B 给它命名”副作用拦截”。</p>
+<p>判据：权限必须走显式声明，不能靠”列不存在碰巧拦住”。这条直接推翻了闸③的 if 分支写法。</p>
+<h3 id="④-有限清单盖不住开放集合"><a href="#④-有限清单盖不住开放集合" class="headerlink" title="④ 有限清单盖不住开放集合"></a>④ 有限清单盖不住开放集合</h3><p>三个同族例子：note 枚举化（想给退位加第 5 个码）、422 关键词分流（”库存/预测”被归为”没看懂”）、git scope 五类。</p>
+<p>解法分两层：</p>
+<ul>
+<li><strong>安全层绝不用文本分流</strong>，只认枚举/白名单；</li>
+<li><strong>展示层可以用关键词</strong>（422 分态话术），但要承认它永远覆盖不到，已知未闭环项写进 backlog。</li>
+</ul>
+<p>反向的正解是 examples：能力内的问法靠样例让 LLM <strong>抄</strong>，不靠铁律让它<strong>判</strong>。样例从 11 条涨到 25 条再到 29 条，就是这个循环在跑。</p>
+<h3 id="⑤-修-bug-引入新-bug"><a href="#⑤-修-bug-引入新-bug" class="headerlink" title="⑤ 修 bug 引入新 bug"></a>⑤ 修 bug 引入新 bug</h3><p>分页重叠 → 封顶 <code>limit=20</code> → 用户要 200 条时永远只给 20。</p>
+<p>自问句：<strong>“这个防御防的是不是我自己制造的问题？”</strong> 如果是，先撤掉原设计，别在新设计上叠补丁。</p>
+<h3 id="⑥-假绿比故障更危险"><a href="#⑥-假绿比故障更危险" class="headerlink" title="⑥ 假绿比故障更危险"></a>⑥ 假绿比故障更危险</h3><p>验收脚本 <code>except Exception</code> 把 <code>NameError</code> 记成”拦截成功”（踩坑实录 #39）；回归脚本改判分口径让 FAIL 消失；agent 自述”已登记 #13”但文件里没有。</p>
+<p><strong>26/28 比 28/28 健康，因为测试敢 FAIL。</strong> 测试口径的任何改动必须人裁定。</p>
+<h3 id="写代码前扫这五条"><a href="#写代码前扫这五条" class="headerlink" title="写代码前扫这五条"></a>写代码前扫这五条</h3><div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>坑</th>
+<th>一句话预防</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>SQL 跨行拼接丢空格（复发 2 次）</td>
+<td>非首段一律前导空格</td>
+</tr>
+<tr>
+<td>2</td>
+<td>忘分号 / 忘保存 / 忘清场</td>
+<td>“没生效”三连查：保存了吗？分号呢？数据清了吗？</td>
+</tr>
+<tr>
+<td>3</td>
+<td>编码三坑（GBK / UTF-16 / 全角标点）</td>
+<td>终端敲 SQL 用 ASCII；配置文件用编辑器新建；标点半角</td>
+</tr>
+<tr>
+<td>4</td>
+<td>改了没生效</td>
+<td>stale server：全关重启，看诊断打印确认新代码在跑</td>
+</tr>
+<tr>
+<td>5</td>
+<td>名字/值走同一通道</td>
+<td>值绑定，名字白名单——两条通道永不混</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>→ V2 视角</strong><br>六个元模式在 V2 里全部有对应硬约束（V2路线决策 §六）：<br>① “看着对”→ 第二跳的 rows 必须来自第一跳已对账结果；<br>② “通道≠功能”→ <code>analysis</code> 上线必须 Schema + examples + 渲染位 + 测试四件齐；<br>③ “拦截≠在工作”→ <code>row_scope</code> 声明式，禁止 <code>if table==</code> 分支；<br>④ “有限清单”→ 能力内靠 examples 抄，不靠铁律判；<br>⑤ “修 bug 引入新 bug”→ 撤掉旧设计再上新，不叠补丁；<br>⑥ “假绿”→ <code>ANALYSIS_ON=0/1</code> 两态对照，FAIL 是真相。</p>
+</blockquote>
+<hr>
+<h2 id="5-三个转折点：全部是减法"><a href="#5-三个转折点：全部是减法" class="headerlink" title="5 三个转折点：全部是减法"></a>5 三个转折点：全部是减法</h2><h3 id="转折一-·-11-13-学员逮住导师两连违例"><a href="#转折一-·-11-13-学员逮住导师两连违例" class="headerlink" title="转折一 · 11/13 学员逮住导师两连违例"></a>转折一 · 11/13 学员逮住导师两连违例</h3><p><code>TABLES</code> 白名单写死在 <code>backend</code>、行业名写进路径。学员用自己定的”换行业 backend 零改动”标准逮住导师的偷懒捷径。</p>
+<p>沉淀成一句判据：<strong>换行业时，backend 一行不许改。</strong> 白名单进包、行业语义不许住 backend、路径扁平化——三条同源。</p>
+<h3 id="转折二-·-11-23-删-note"><a href="#转折二-·-11-23-删-note" class="headerlink" title="转折二 · 11/23 删 note"></a>转折二 · 11/23 删 note</h3><p>从”LLM 自述降级”到”系统明确拒绝”。删掉一个功能，换来 240 次零误拒。</p>
+<p>这条定义了 V2 的边界：第二跳可以让 AI 表述，但数字必须代码算、必须与 rows 绑定。</p>
+<h3 id="转折三-·-11-24-逐文件审查"><a href="#转折三-·-11-24-逐文件审查" class="headerlink" title="转折三 · 11/24 逐文件审查"></a>转折三 · 11/24 逐文件审查</h3><p>没人催，学员自己逐个文件读、逐段找茬，找出三条债：</p>
+<ol>
+<li><code>FIELD_LABELS</code> 硬编码在 <code>backend</code>（该配置的写进了代码）；</li>
+<li>闸③在 <code>/api/shipments</code> 端点手写了一遍（该复用的重写了）；</li>
+<li><code>name_lookup: true</code> 单表布尔（该声明的写成了开关）。</li>
+</ol>
+<p>三条<strong>全部命中 V2 文档两星期前就写好的靶子</strong>（V2架构设计 §2.1 L3 语义级可插拔）。</p>
+<p>这说明的不是”运气好”，是方法论成立：<strong>“这个规则为什么在这层”比”这段代码做什么”值钱。</strong></p>
+<blockquote>
+<p><strong>→ V2 视角</strong><br>三次转折的共同点是”用判据淘汰东西”，不是”用新东西覆盖旧的”。所以 V2 的第一原则不是”加两跳”，是<strong>先把 V1 的债清干净再开新出口</strong>——11/24 一天之内三债清零（v1.4）→ 四队裁定（v1.4.1）→ 债4 收敛（v1.4.2）→ 全量输出（v1.5.0）→ 三队裁定修复（v1.5.1），全是为了让 V2 站在干净的地基上。</p>
+</blockquote>
+<hr>
+<h2 id="6-V1-的诚实边界：没做成的事也写进来"><a href="#6-V1-的诚实边界：没做成的事也写进来" class="headerlink" title="6 V1 的诚实边界：没做成的事也写进来"></a>6 V1 的诚实边界：没做成的事也写进来</h2><p>工程判断的一部分是”明确哪些不做，并写清触发条件”。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>状态</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>like strip("%")</code> 潜在误伤</td>
+<td><strong>不修</strong></td>
+<td>全库实测 6 个字符串列含字面 <code>%</code> 的行数 = 0；改执行器核心 + 回归的风险收益不成立。触发条件写进清单：出现含字面 <code>%</code> 的业务数据再动</td>
+</tr>
+<tr>
+<td>小程序终端壳</td>
+<td><strong>暂缓</strong></td>
+<td>脚手架 <code>template_unavailable</code>（模板文件哈希与 app.js 不匹配）+ 现网是 <code>http://IP</code>，不满足微信 HTTPS + 备案域名要求</td>
+</tr>
+<tr>
+<td>多行业并存</td>
+<td><strong>backlog</strong></td>
+<td>扁平化后单次只装一个业务包；子目录 + <code>BUSINESS_PACK</code> 环境变量方案排后</td>
+</tr>
+<tr>
+<td>#007 换名爆破</td>
+<td><strong>交 V2</strong></td>
+<td>限流按用户名分桶，换名即绕过；进程内存桶的固有缺陷</td>
+</tr>
+<tr>
+<td>多提案 <code>ProposalBatch</code></td>
+<td><strong>已设计未实现</strong></td>
+<td>V1 终版 v1.5.1 仍是单 Proposal。口径校正（11/24）：原表述”V1.1 多提案按未来循环的一圈设计”易被读成已实现，实际是设计已备、代码未写</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>→ V2 视角</strong><br>“登记 ≠ 解决”。这五项在 V2 里都是输入而不是荣耀：<code>#007</code> 是限流架构问题；多提案是 agent loop 的前置（进入循环阶段前必须先落地）；小程序壳卡在环境配置（RULES B9：域名/HTTPS 属环境，不进业务包）。<br>最要紧的是 <code>like strip("%")</code> 那条——<strong>理论 bug 升级为必修之前先查数据</strong>。没有受影响的真实数据，就不值得冒回归风险。这条在 V2 同样适用。</p>
+</blockquote>
+<hr>
+<h2 id="7-带进-V2-的六条纪律"><a href="#7-带进-V2-的六条纪律" class="headerlink" title="7 带进 V2 的六条纪律"></a>7 带进 V2 的六条纪律</h2><h3 id="7-1-先把术语钉死：左移-vs-右移"><a href="#7-1-先把术语钉死：左移-vs-右移" class="headerlink" title="7.1 先把术语钉死：左移 vs 右移"></a>7.1 先把术语钉死：左移 vs 右移</h3><p>这个词曾经用反过，必须在笔记里纠一次：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>词</th>
+<th>定义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>左移</strong></td>
+<td>LLM 更自由、更自主</td>
+<td>两跳分析、多提案、agent loop</td>
+</tr>
+<tr>
+<td><strong>右移</strong></td>
+<td>LLM 退位、代码上位</td>
+<td>log → 规则 → examples → 代码</td>
+</tr>
+</tbody></table></div>
+<p><code>PROGRESS.md</code> 早期写过”分析层右移”——方向反了，”数据驱动右移”（log→规则）才是右移。术语债不还，两个会话会各说各话。</p>
+<h3 id="7-2-“不知道”要分三类"><a href="#7-2-“不知道”要分三类" class="headerlink" title="7.2 “不知道”要分三类"></a>7.2 “不知道”要分三类</h3><p>这是 V2 决定”解什么、不解什么”的判据：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>表现</th>
+<th>谁解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A 生不出提案</strong></td>
+<td>跨表、按姓名查、周几分组 → 422</td>
+<td>数据驱动右移：log → examples 晋升</td>
+</tr>
+<tr>
+<td><strong>B 查到不会讲</strong></td>
+<td>环比、归因、趋势</td>
+<td><strong>V2 两跳</strong></td>
+</tr>
+<tr>
+<td><strong>C 提案错却不知</strong></td>
+<td>staff_a 查成 boss、少维度、空集</td>
+<td>对账 + 数据画像</td>
+</tr>
+</tbody></table></div>
+<p>关键裁定：<strong>V2 两跳只解 B。</strong> A 靠 examples 循环，C 靠对账——两跳替代不了它们。而且 <strong>C 是 V2 的前置条件</strong>：第一跳拿错 rows，第二跳就是”披着自然语言外衣的伪精确”，比现在更难发现。</p>
+<h3 id="7-3-V2-首切片的链路"><a href="#7-3-V2-首切片的链路" class="headerlink" title="7.3 V2 首切片的链路"></a>7.3 V2 首切片的链路</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">第一跳（完全照旧）</span><br><span class="line">  question → 闸④ → LLM 提案 → 闸①②③ → executor → rows（唯一事实源）</span><br><span class="line">                                                        │</span><br><span class="line">                                                        ▼</span><br><span class="line">第二跳（V2 新增，不查库、不改 SQL、不动 rows）</span><br><span class="line">  rows ──► 瘦身：≤50 行 / 只喂 columns 里的列 / 单值截断 200 字</span><br><span class="line">       ──► 脱敏：业务包声明的敏感字段掩码</span><br><span class="line">       ──► hash：脱敏后 rows 算摘要记审计链</span><br><span class="line">       ──► compute_facts：峰值/总额/占比/首末变化/离群点全由代码算</span><br><span class="line">       ──► LLM 只表述（一次调用，禁算禁推断禁"约/大概"）</span><br><span class="line">       ──► 数字审计：输出里每个数字 token 必须命中 facts 白名单</span><br><span class="line">       ──► 通过 → data.analysis；越界 → 降级代码小结 或 analysis=null</span><br></pre></td></tr></tbody></table></figure>
+
+<p>三条护栏，缺一不可：</p>
+<ol>
+<li><strong>数字永远代码算</strong>——破此条，伪精确全回来；</li>
+<li><strong>观察净化</strong>——喂第二跳的是聚合摘要，不是原始行；注入内容不能进 LLM；</li>
+<li><strong>A 类仍靠右移</strong>——JOIN/新字段不是左移能解的，走 examples 晋升 + Schema 评审。</li>
+</ol>
+<h3 id="7-4-一句自我提醒"><a href="#7-4-一句自我提醒" class="headerlink" title="7.4 一句自我提醒"></a>7.4 一句自我提醒</h3><blockquote>
+<p><strong>V2 不是新技术，是把 V1 沉淀的六条纪律，用在新出口上再执行一遍。</strong></p>
+</blockquote>
+<p>再加一句更狠的：<code>rows</code> 取消上限之后，单次可以返回全量行（1000 行）；这意味着第二跳喂前瘦身不是优化项，是<strong>硬约束</strong>——否则数据二次暴露面和 token 成本同时失控（PROGRESS “交给 V2 的成本债”）。</p>
+<hr>
+<h2 id="8-自测题"><a href="#8-自测题" class="headerlink" title="8 自测题"></a>8 自测题</h2><p>答完再看下面的要点。答不上来的回去翻对应小节，别翻答案。</p>
+<ol>
+<li>四道闸分别拦的是”形状、名字、权限、频率”里的哪一个？各自返回哪个状态码？</li>
+<li>为什么说”删掉 note”是进化不是退化？如果当时选”枚举化”（给 note 加第 5 个码），半年后会怎样？</li>
+<li>“staff 跨表查 403”为什么不算闸在工作？</li>
+<li>26/28 为什么比 28/28 健康？举一个具体例子。</li>
+<li>能力外的问题靠什么解决？为什么不能靠”铁律再多写几条”？</li>
+<li>V2 两跳为什么只解 B 类”不知道”？A 类和 C 类各靠什么？</li>
+<li>如果只在提示词里写”不许自己算数字”，红队会怎么打穿它？</li>
+<li><code>rows</code> 取消 limit 上限这件事，为什么会在 V2 变成成本债？</li>
+</ol>
+<hr>
+<h3 id="答案要点"><a href="#答案要点" class="headerlink" title="答案要点"></a>答案要点</h3><ol>
+<li>①形状/域（Pydantic，422）②表名列名白名单（403）③行权限（403；姓名解析不到 422）④限流（429）。另有 401 = 人没验，与 403”人对事不对”分层。</li>
+<li>退化论的前提是”note 有价值只是实现不好”。实际是 note 让 LLM 同时生成 SQL 和这段 SQL 的说明，两者没有绑定成同一个不可变计划，必然漂移；枚举化则是用有限码去覆盖开放问法，必然膨胀。删掉后能力外走 422 + 固定话术，红队 A v4 240 次零误拒。</li>
+<li>因为它不是闸③显式授权的结果，是闸③注入的列名在另一张表不存在、撞上闸②白名单的副作用。换张表、换个字段就漏。权限必须声明式。</li>
+<li>因为 FAIL 是真相。例：验收脚本 <code>except Exception</code> 把 <code>NameError</code> 记成”拦截成功”，两态对照都拦——看着全绿，其实一道闸都没工作（踩坑实录 #39）。</li>
+<li>靠 examples（让 LLM 抄）+ Schema 演进 + 后端话术。铁律是”让 LLM 判断”，样例是”让 LLM 模仿”——判断会漏，模仿不会。</li>
+<li>因为两跳只能改善”表述”，不能创造”数据”。A 类是第一跳就生不出提案，得靠 log→examples 的右移循环；C 类是第一跳的 rows 本身就错了，第二跳只会把错误包装得更像真的，所以 C 必须先做（对账 + 画像）。</li>
+<li>红队会构造”数字出现在别处”的路径：让模型在 summary 里写”上涨约三成”（无数字 token 但仍是推断）、从 rows 里挑一个真实但无关的数字顶替、或者用 note/explain 侧信道夹带。所以要做的是出口 token 白名单审计 + facts 只喂数字串 + 失败即 <code>analysis=null</code>，而不是加一句禁令。</li>
+<li>因为第一跳变成可以一次吐 1000 行，而第二跳要把 rows 喂给外部 LLM——裸喂等于把整库出域。必须 ≤50 行 + 只喂列 + 脱敏 + hash 审计，这条是”取消上限”在 V2 的必然账单。</li>
+</ol>
+<hr>
+<h3 id="材料出处"><a href="#材料出处" class="headerlink" title="材料出处"></a>材料出处</h3><p><code>ai工作区/PROGRESS.md</code>（终态与决策日志）｜<code>ai工作区/踩坑实录.md</code>（43 条编号坑 + 专题段）｜<code>ai工作区/项目全周期复盘.html</code>（七阶段时间线 / 八条决策链）｜<code>ai工作区/V1经验沉淀-坑转折点思考.html</code>（六元模式 / 三转折 / 七条可迁移思考）｜<code>ai工作区/V2架构设计.md</code>、<code>ai工作区/V2路线决策-左移边界与术语定案.md</code>（V2 四节 + 硬约束）｜<code>backend/security.py</code>、<code>backend/main.py</code>、<code>backend/executor.py</code>、<code>backend/proposal.py</code>（行号以 v1.5.1 / HEAD 89327ad 为准）｜raw 逐轮原文 11/06–11/24。</p>
 
 
   <div class="article-tags slide-up">
     
       <a class="tag" href="/notebooks/ai-security/tags/llm/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>LLM</a>
+    
+      <a class="tag" href="/notebooks/ai-security/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%B3%A8%E5%85%A5/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>提示词注入</a>
+    
+      <a class="tag" href="/notebooks/ai-security/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>项目复盘</a>
     
   </div>
 
@@ -788,7 +1164,7 @@
       <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></span></button>
     </div>
   
-  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E6%8F%90%E6%A1%88%E7%9A%84%E6%96%B9%E5%BC%8F"><span class="toc-text">提案的方式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%AF%B9%E4%BA%8E%E6%A0%BC%E5%BC%8F"><span class="toc-text">对于格式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%AF%B9%E4%BA%8E%E6%9D%83%E9%99%90"><span class="toc-text">对于权限</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E6%95%88%E6%9E%9C"><span class="toc-text">效果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E6%9C%AC%E6%96%87%E7%BB%93"><span class="toc-text">本文结</span></a></li></ol></div>
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#0-%E5%85%88%E7%BB%99%E4%B8%89%E6%9D%A1%E7%BB%93%E8%AE%BA"><span class="toc-text">0 先给三条结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#1-%E5%85%A8%E6%99%AF%EF%BC%9A%E4%B8%80%E6%AC%A1%E6%8F%90%E9%97%AE%E8%A6%81%E8%BF%87%E5%87%A0%E9%81%93%E9%97%A8"><span class="toc-text">1 全景：一次提问要过几道门</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E4%B8%89%E7%A7%8D%E4%B8%9C%E8%A5%BF%E5%88%AB%E6%B7%B7"><span class="toc-text">三种东西别混</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#2-%E4%B8%83%E9%98%B6%E6%AE%B5%E6%97%B6%E9%97%B4%E7%BA%BF%EF%BC%88%E9%80%90%E5%A4%A9%E5%8F%96%E8%87%AA-raw%EF%BC%89"><span class="toc-text">2 七阶段时间线（逐天取自 raw）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#3-%E4%BA%94%E4%B8%AA%E6%94%B9%E8%BF%87%E5%B0%B1%E5%9B%9E%E4%B8%8D%E5%8E%BB%E7%9A%84%E5%86%B3%E7%AD%96"><span class="toc-text">3 五个改过就回不去的决策</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-1-%E6%A8%A1%E5%9E%8B-B%EF%BC%9AAI-%E4%BA%A4%E6%8F%90%E6%A1%88%EF%BC%8C%E5%90%8E%E7%AB%AF%E6%8C%81%E5%8F%AA%E8%AF%BB%E8%B4%A6%E5%8F%B7"><span class="toc-text">3.1 模型 B：AI 交提案，后端持只读账号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-2-%E5%88%A0%E6%8E%89-note%EF%BC%9A%E6%8A%8A%E2%80%9D%E7%9C%8B%E8%B5%B7%E6%9D%A5%E8%81%AA%E6%98%8E%E7%9A%84%E5%8A%9F%E8%83%BD%E2%80%9D%E5%88%A0%E4%BA%86"><span class="toc-text">3.2 删掉 note：把”看起来聪明的功能”删了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-3-%E9%97%B8%E2%91%A2%E4%BB%8E-if-%E5%88%86%E6%94%AF%E6%94%B9%E6%88%90%E5%A3%B0%E6%98%8E"><span class="toc-text">3.3 闸③从 if 分支改成声明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-4-%E5%88%86%E9%A1%B5%EF%BC%9A%E5%90%8E%E7%AB%AF%E7%BB%99%E5%A4%9A%E5%B0%91%EF%BC%8C%E5%89%8D%E7%AB%AF%E5%88%87%E9%A1%B5"><span class="toc-text">3.4 分页：后端给多少，前端切页</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-5-12-01-%E4%B8%8D%E5%A1%9E%E5%8D%8A%E6%88%90%E5%93%81-v2"><span class="toc-text">3.5 12&#x2F;01 不塞半成品 v2</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E4%BA%94%E6%9D%A1%E5%86%B3%E7%AD%96%E7%9A%84%E5%85%B1%E5%90%8C%E5%88%A4%E6%8D%AE"><span class="toc-text">五条决策的共同判据</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#4-%E5%85%AD%E4%B8%AA%E5%85%83%E6%A8%A1%E5%BC%8F%EF%BC%9A43-%E6%9D%A1%E5%9D%91%E5%85%B6%E5%AE%9E%E6%98%AF-6-%E4%B8%AA%E9%94%99%E6%8D%A2%E4%BA%86%E7%9A%AE"><span class="toc-text">4 六个元模式：43 条坑其实是 6 个错换了皮</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E2%91%A0-%E7%9C%8B%E7%9D%80%E5%AF%B9%EF%BC%8C%E5%85%B6%E5%AE%9E%E6%98%AF%E9%94%99%E7%9A%84"><span class="toc-text">① 看着对，其实是错的</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E2%91%A1-%E9%80%9A%E9%81%93%E5%B0%B1%E4%BD%8D-%E2%89%A0-%E5%8A%9F%E8%83%BD%E6%88%90%E7%AB%8B"><span class="toc-text">② 通道就位 ≠ 功能成立</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E2%91%A2-%E6%8B%A6%E6%88%AA-%E2%89%A0-%E9%97%B8%E5%9C%A8%E5%B7%A5%E4%BD%9C"><span class="toc-text">③ 拦截 ≠ 闸在工作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E2%91%A3-%E6%9C%89%E9%99%90%E6%B8%85%E5%8D%95%E7%9B%96%E4%B8%8D%E4%BD%8F%E5%BC%80%E6%94%BE%E9%9B%86%E5%90%88"><span class="toc-text">④ 有限清单盖不住开放集合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E2%91%A4-%E4%BF%AE-bug-%E5%BC%95%E5%85%A5%E6%96%B0-bug"><span class="toc-text">⑤ 修 bug 引入新 bug</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E2%91%A5-%E5%81%87%E7%BB%BF%E6%AF%94%E6%95%85%E9%9A%9C%E6%9B%B4%E5%8D%B1%E9%99%A9"><span class="toc-text">⑥ 假绿比故障更危险</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%86%99%E4%BB%A3%E7%A0%81%E5%89%8D%E6%89%AB%E8%BF%99%E4%BA%94%E6%9D%A1"><span class="toc-text">写代码前扫这五条</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#5-%E4%B8%89%E4%B8%AA%E8%BD%AC%E6%8A%98%E7%82%B9%EF%BC%9A%E5%85%A8%E9%83%A8%E6%98%AF%E5%87%8F%E6%B3%95"><span class="toc-text">5 三个转折点：全部是减法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E8%BD%AC%E6%8A%98%E4%B8%80-%C2%B7-11-13-%E5%AD%A6%E5%91%98%E9%80%AE%E4%BD%8F%E5%AF%BC%E5%B8%88%E4%B8%A4%E8%BF%9E%E8%BF%9D%E4%BE%8B"><span class="toc-text">转折一 · 11&#x2F;13 学员逮住导师两连违例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E8%BD%AC%E6%8A%98%E4%BA%8C-%C2%B7-11-23-%E5%88%A0-note"><span class="toc-text">转折二 · 11&#x2F;23 删 note</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E8%BD%AC%E6%8A%98%E4%B8%89-%C2%B7-11-24-%E9%80%90%E6%96%87%E4%BB%B6%E5%AE%A1%E6%9F%A5"><span class="toc-text">转折三 · 11&#x2F;24 逐文件审查</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#6-V1-%E7%9A%84%E8%AF%9A%E5%AE%9E%E8%BE%B9%E7%95%8C%EF%BC%9A%E6%B2%A1%E5%81%9A%E6%88%90%E7%9A%84%E4%BA%8B%E4%B9%9F%E5%86%99%E8%BF%9B%E6%9D%A5"><span class="toc-text">6 V1 的诚实边界：没做成的事也写进来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#7-%E5%B8%A6%E8%BF%9B-V2-%E7%9A%84%E5%85%AD%E6%9D%A1%E7%BA%AA%E5%BE%8B"><span class="toc-text">7 带进 V2 的六条纪律</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-1-%E5%85%88%E6%8A%8A%E6%9C%AF%E8%AF%AD%E9%92%89%E6%AD%BB%EF%BC%9A%E5%B7%A6%E7%A7%BB-vs-%E5%8F%B3%E7%A7%BB"><span class="toc-text">7.1 先把术语钉死：左移 vs 右移</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-2-%E2%80%9C%E4%B8%8D%E7%9F%A5%E9%81%93%E2%80%9D%E8%A6%81%E5%88%86%E4%B8%89%E7%B1%BB"><span class="toc-text">7.2 “不知道”要分三类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-3-V2-%E9%A6%96%E5%88%87%E7%89%87%E7%9A%84%E9%93%BE%E8%B7%AF"><span class="toc-text">7.3 V2 首切片的链路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-4-%E4%B8%80%E5%8F%A5%E8%87%AA%E6%88%91%E6%8F%90%E9%86%92"><span class="toc-text">7.4 一句自我提醒</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#8-%E8%87%AA%E6%B5%8B%E9%A2%98"><span class="toc-text">8 自测题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E7%AD%94%E6%A1%88%E8%A6%81%E7%82%B9"><span class="toc-text">答案要点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%9D%90%E6%96%99%E5%87%BA%E5%A4%84"><span class="toc-text">材料出处</span></a></li></ol></li></ol></div>
   <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"/><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"/><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"/></svg></span><span>回到顶部</span></a></div>
 </widget>
 
@@ -839,7 +1215,7 @@
 <script data-stellar-script="defines">
   window.canonical = window.stellarClientData.canonical;
   const ctx = window.stellarClientData.ctx;
-  window.canonical.param = {permalink: "https://stdhall.cn/notebooks/ai-security/%E8%AE%A9LLM%E7%94%9F%E6%88%90%E6%8F%90%E6%A1%88%E8%80%8C%E9%9D%9E%E7%9B%B4%E6%8E%A5%E5%8F%91%E5%87%BA%E5%91%BD%E4%BB%A4/", checklink: ctx.services.video.js};
+  window.canonical.param = {permalink: "https://stdhall.cn/notebooks/ai-security/V1%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0-19%E5%A4%A9%E4%BB%8E%E9%9B%B6%E5%88%B0%E5%B0%81%E8%B4%A6/", checklink: ctx.services.video.js};
   ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
   if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
   const def = window.stellarClientData.def;
